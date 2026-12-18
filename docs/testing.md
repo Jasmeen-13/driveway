@@ -209,3 +209,17 @@ interaction is fully accessible.
 ### Evidence Review
 
 All linked screenshots were visually checked and are readable.
+
+## Live Heroku retest: 18 December 2026
+
+I attached a fresh PostgreSQL database in Heroku and ran `python manage.py migrate` to create the database tables. I then checked the following on the live Driveway site using test accounts.
+
+| Test | Actual result | Status |
+| --- | --- | --- |
+| Register a new account | The account was created without a server error. | Pass |
+| Log in and log out | I could sign in and out, and the navigation reflected my login status. | Pass |
+| Add, view, edit and delete a car | The car appeared in my shortlist, changes were saved, and the car was removed after deletion. | Pass |
+| Confirmation messages | The site showed confirmations after adding, editing and deleting a car. | Pass |
+| Submit invalid car details | The form showed a validation error and did not save the invalid entry. | Pass |
+| Open or edit a car from a second account | The second account could not access the first account’s car. | Pass |
+| Open the shortlist while signed out | The shortlist was not accessible without signing in. | Pass |

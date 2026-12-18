@@ -275,6 +275,14 @@ automatically import images from CarGurus.
   implementing comparison JavaScript and correcting formatting issues.
   I reviewed the generated changes and tested their behaviour.
 
+  ### Performance and user experience
+
+I used GitHub Copilot to draft the JavaScript for choosing cars to compare. The goal was to give users feedback as they made a selection, instead of waiting until they submitted the form. The script updates the selection count and stops a fourth car from being selected. I checked the controls with a mouse and keyboard and tested what happened with JavaScript turned off. Django still checks the selection on the server, so the app is not relying on JavaScript alone. The improvement was clearer feedback for users, not a measured speed increase.
+
+### How AI changed my workflow
+
+Copilot gave me a starting point for the Django tests, which meant I could spend more time checking what the tests actually covered. I reviewed them against my requirements, including whether users could only access their own cars. The tests used an already signed-in user, so they did not catch the live registration and login problem after the database was removed. That showed me where I needed a separate live check. After reconnecting PostgreSQL and running the migrations, I manually tested registration and login on Heroku. I used ChatGPT to help organise these notes, and the results come from the checks I ran myself.
+
 ## Limitations and Future Development
 
 The current release focuses on private car shortlists, manual photo
